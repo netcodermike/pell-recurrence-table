@@ -1,0 +1,21 @@
+# Pell Recurrence Table
+
+Find the smallest positive solution of a Pell equation and generate an exact sequence of larger integer solutions.
+
+![Sample run from Pell Recurrence Table](docs/demo.webp)
+
+## Run
+
+Install Python 3.11 or newer. Run these commands from the repository root.
+
+```sh
+python app.py sample.json
+```
+
+Replace `sample.json` with a JSON file following the same structure. The app prints a JSON report to standard output.
+
+Set `d` to a nonsquare integer from 2 through 10,000 and `count` to 1 through 20. The report solves x² − d·y² = 1 with positive x and y. Coordinates are decimal strings to preserve large integers in JSON. Continued-fraction convergents find the fundamental solution, and multiplication by that solution generates each following pair.
+
+## Verify
+
+Run `python check.py` with Python 3.11 or newer after the build step when applicable. The check verifies the bundled scenario and confirms that an invalid input returns an error.
