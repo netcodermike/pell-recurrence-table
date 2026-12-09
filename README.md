@@ -16,6 +16,8 @@ Replace `sample.json` with a JSON file following the same structure. The app pri
 
 Set `d` to a nonsquare integer from 2 through 10,000 and `count` to 1 through 20. The report solves x² − d·y² = 1 with positive x and y. Coordinates are decimal strings to preserve large integers in JSON. Continued-fraction convergents find the fundamental solution, and multiplication by that solution generates each following pair.
 
+Set `norm` to `-1` to solve x² − d·y² = −1. For example, use `{"d":13,"count":3,"norm":-1}` to start at (18, 5). If the negative equation has no solution, the report returns a null fundamental solution and an empty list.
+
 ## Verify
 
-Run `python check.py` with Python 3.11 or newer after the build step when applicable. The check verifies the bundled scenario and confirms that an invalid input returns an error.
+Run `python check.py` with Python 3.11 or newer after the build step when applicable. The check verifies the bundled scenario and exercises the additional inputs and edge cases.
