@@ -53,7 +53,7 @@ if __name__ == "__main__":
     import sys
     try:
         path, = sys.argv[1:]
-        result = analyze(json.loads(Path(path).read_text(encoding="utf-8")))
+        result = analyze(json.loads(Path(path).read_text(encoding="utf-8-sig")))
         print(json.dumps(result, ensure_ascii=True, allow_nan=False))
     except (OSError, ValueError, TypeError, KeyError, AttributeError, OverflowError) as error:
         print(f"Invalid input: {error}", file=sys.stderr)

@@ -4,6 +4,14 @@ Find the smallest positive solution of a Pell equation and generate an exact seq
 
 ![Sample run from Pell Recurrence Table](docs/demo.webp)
 
+## Interactive explorer
+
+[Open the browser version](https://surfingcoder.com/apps/pell-recurrence-table/) or open `index.html` directly from a local checkout. The page runs offline without a server. Explore x² − d y² = ±1. Compare the size of successive solutions and inspect each exact pair.
+
+Use **Download input** to save the current example as JSON for the CLI. Open **Inspect results** for the numerical breakdown. The browser controls cover a bounded example. The command-line interface below supports the full input format.
+
+![Growth of exact solutions](docs/explorer.webp)
+
 ## Run
 
 Install Python 3.11 or newer. Run these commands from the repository root.
@@ -21,3 +29,5 @@ Set `norm` to `-1` to solve x² − d·y² = −1. For example, use `{"d":13,"co
 ## Verify
 
 Run `python check.py` with Python 3.11 or newer after the build step when applicable. The check verifies the bundled scenario and exercises the additional inputs and edge cases.
+
+After building the CLI as described above, run `node --test explorer.test.cjs` with Node.js 22 or newer to check the interactive model, edge case and exported inputs against the original program.
